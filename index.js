@@ -1,4 +1,4 @@
-// PUSYA WARDROBE для SillyTavern. Переходник: окно 👗 (panel.js) то же, что в Tavo, а здесь Tavo-подобный API поверх Таверны.
+// PUSYA WARDROBE для SillyTavern. Переходник: окно 🪞 (panel.js) то же, что в Tavo, а здесь Tavo-подобный API поверх Таверны.
 import {
     eventSource,
     event_types,
@@ -221,7 +221,7 @@ globalThis.pusyaWardrobeBeforeGenerate = async (chat, contextSize, abort, type) 
     const res = P.compose({
         settings: s,
         worn: await vget('pwr_worn', 'chat'),
-        marks: s.track ? P.readMarks(stMessages(chat), false) : [],
+        marks: s.track ? P.readMarks(stMessages(chat), false, { user: ctx().name1, char: ctx().name2 }) : [],
         st,
         repeat: type === 'regenerate' || type === 'swipe' || type === 'continue',
     });
@@ -253,7 +253,7 @@ function mountDrawer() {
     const html = `
 <div class="inline-drawer" id="pwr_root">
   <div class="inline-drawer-toggle inline-drawer-header">
-    <b>👗 PUSYA WARDROBE</b>
+    <b>🪞 PUSYA WARDROBE</b>
     <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
   </div>
   <div class="inline-drawer-content">
@@ -261,8 +261,9 @@ function mountDrawer() {
       <div class="pwrx-note">${t('settings.info.open')}</div>
       <div class="pwrx-row">
         <button class="pwrx-b" id="pwrx_open">${t('actions.open')}</button>
-        <button class="pwrx-b pwrx-ghost" id="pwrx_dock">↺ 👗</button>
+        <button class="pwrx-b pwrx-ghost" id="pwrx_dock">↺ 🪞</button>
       </div>
+      <div class="pwrx-row"><button class="pwrx-b pwrx-ghost" id="pwrx_win">${t('ui.btn.winReset')}</button></div>
       <div class="pwrx-note">${t('settings.info.vision')}</div>
     </div>
   </div>
@@ -270,6 +271,7 @@ function mountDrawer() {
     $(target).append(html);
     $('#pwrx_open').on('click', () => fire('pusya-wr:open'));
     $('#pwrx_dock').on('click', () => { try { window.__pwr_panel?.resetDock?.(); } catch {} });
+    $('#pwrx_win').on('click', () => { try { window.__pwr_panel?.resetWin?.(); } catch {} });
 }
 
 function loadPanel() {
