@@ -231,6 +231,7 @@ globalThis.pusyaWardrobeBeforeGenerate = async (chat, contextSize, abort, type) 
         db,
         chatId: String(ctx().chatId || (ctx().getCurrentChatId && ctx().getCurrentChatId()) || ''),
         input,
+        n: (chat || []).length,
         st,
         repeat: type === 'regenerate' || type === 'swipe' || type === 'continue',
     });
